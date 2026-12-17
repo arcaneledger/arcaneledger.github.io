@@ -1,9 +1,6 @@
 <!DOCTYPE html>
-<!-- ⭐⭐ STORE STATE, ANDROID FIRST (2026-11-22, Chris: "Android goes live first"): Google Play only, the Curator Shop page live, and
-     "App Store coming later" kept. /get/ sends an Android phone to Google Play and anything else to this page. The App Store version below
-     is ONE commit for the day Apple releases 1.10.8 (docs/store/golive_1.10.8_checklist.md, the website step), described here as it will be:
-     the App Store version is for the day Apple releases 1.10.8
-     and the shop side opens to everyone. The App Store button sits
+<!-- ⭐⭐ STORE STATE, THE APP STORE (branch site/app-store-golive, 2026-11-22): this version of the page is for the day Apple releases 1.10.8
+     and the shop side opens to everyone, deployed then and not before (docs/store/golive_1.10.8_checklist.md). The App Store button sits
      beside Google Play's everywhere the site names a store (the header, the hero, the FAQ, the final panel, /add, /get, the shops page),
      /get/ios/ forwards to apps.apple.com/app/id6787223502, /get/ sends each phone to its own store, and "App Store coming later" is gone.
      The header shows both stores on a wide screen and one "Get the app" (/get/) on a phone, where two buttons do not fit one row at 360 px.
@@ -38,7 +35,7 @@
   <meta name="theme-color" content="#0a0714" />
   <meta name="color-scheme" content="dark" />
   <title>Arcane Ledger | MTG collection scanner and deck builder</title>
-  <meta name="description" content="Scan your Magic: The Gathering cards free and see which decks you already own most of the key cards for, which cards are missing, and what the missing key cards cost. On Google Play now." />
+  <meta name="description" content="Scan your Magic: The Gathering cards free and see which decks you already own most of the key cards for, which cards are missing, and what the missing key cards cost. On Google Play and the App Store." />
   <meta name='impact-site-verification' value='4af33969-2245-4cfe-b661-3696ed81eed3'>
   <link rel="canonical" href="https://arcaneledger.app/" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -194,6 +191,13 @@
     .nav .links a.cta:hover { border-color: var(--gold); }
     .nav .links a.cta-play { color: #0a0714; background: var(--gold); border-color: var(--gold); }
     @media (max-width: 720px) { .nav .links a:not(.cta) { display: none; } }
+    /* Both stores on a wide screen; on a phone the two buttons do not fit one row at 360 px, so the header shows one "Get the app" that goes
+       to /get/, which sends an iPhone to the App Store and an Android phone to Google Play (KEEP IN SYNC with index.html). */
+    .nav .links a.cta-get { display: none; }
+    @media (max-width: 720px) {
+      .nav .links a.cta-play:not(.cta-get), .nav .links a.cta-store { display: none; }
+      .nav .links a.cta-get { display: inline-block; }
+    }
     /* The App Store button beside Google Play's badge (hero, final panel, /add, /get, the shops page). ⚠ A STAND-IN, drawn in CSS at the badge's
        size: Apple's official "Download on the App Store" badge (Apple's marketing tools, an SVG) replaces it once Chris says it may be downloaded
        into the site, as google-play-badge.svg was from Google. */
@@ -610,6 +614,8 @@
         <a href="/shops.html">For shops</a>
         <a href="/#faq">FAQ</a>
         <a class="cta cta-play when-live" href="/get/android/">Google Play</a>
+        <a class="cta cta-store" href="/get/ios/">App Store</a>
+        <a class="cta cta-play cta-get" href="/get/">Get the app</a>
       </nav>
     </div>
   </header>
@@ -624,9 +630,9 @@
           deck in its library, names the missing ones and shows what they cost.</p>
         <div class="ctas when-live">
           <a class="play-badge" href="/get/android/"><img src="/google-play-badge.svg" width="203" height="60" alt="Get it on Google Play" /></a>
+          <a class="store-badge" href="/get/ios/"><small>Download on the</small><span>App Store</span></a>
           <a class="btn btn-line" href="https://discord.gg/G9EgSVWdPP">Join the Discord</a>
         </div>
-        <p class="status when-live">App Store coming later.</p>
         <ul class="proof">
           <li>Free unlimited scanning</li>
           <li>Scans offline</li>
@@ -1094,9 +1100,8 @@
       <div class="faq">
         <details id="where">
           <summary>Where can I get it?</summary>
-          <div class="a when-live">On <a href="/get/android/">Google
-            Play</a> now. The iPhone version is in testing and comes to the App Store later. Join the
-            <a href="https://discord.gg/G9EgSVWdPP">Discord</a> to hear when it's out.</div>
+          <div class="a when-live">On <a href="/get/android/">Google Play</a> for Android and on the
+            <a href="/get/ios/">App Store</a> for iPhone. One app on both, at the same prices.</div>
         </details>
         <details>
           <summary>Is scanning really free and unlimited?</summary>
@@ -1132,9 +1137,10 @@
 
       <div class="final">
         <h2 class="when-live">Scan your shoebox tonight</h2>
-        <p class="when-live">On Google Play now. App Store coming later.</p>
+        <p class="when-live">On Google Play and the App Store now.</p>
         <div class="ctas when-live">
           <a class="play-badge" href="/get/android/"><img src="/google-play-badge.svg" width="203" height="60" alt="Get it on Google Play" /></a>
+          <a class="store-badge" href="/get/ios/"><small>Download on the</small><span>App Store</span></a>
           <a class="btn btn-line" href="https://discord.gg/G9EgSVWdPP">Join the Discord</a>
         </div>
       </div>
@@ -1156,7 +1162,8 @@
         JustTCG. Prices shown in the app are
         estimates from third-party market data and are not offers to buy or sell. App screens shown are
         illustrative renders of real app features.</p>
-      <p class="legal">Google Play and the Google Play logo are trademarks of Google LLC.</p>
+      <p class="legal">Google Play and the Google Play logo are trademarks of Google LLC. Apple, the Apple logo, iPhone and App Store are
+        trademarks of Apple Inc.</p>
     </div>
   </footer>
 

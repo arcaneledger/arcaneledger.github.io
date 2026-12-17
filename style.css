@@ -75,6 +75,13 @@ header.site {
 /* The header's Google Play button after the play-live swap (see the comment at the top of index.html). */
 .nav .links a.cta-play { color: #0a0714; background: var(--gold); border-color: var(--gold); }
 @media (max-width: 720px) { .nav .links a:not(.cta) { display: none; } }
+/* Both stores on a wide screen; on a phone the two buttons do not fit one row at 360 px, so the header shows one "Get the app" that goes
+   to /get/, which sends an iPhone to the App Store and an Android phone to Google Play (KEEP IN SYNC with index.html). */
+.nav .links a.cta-get { display: none; }
+@media (max-width: 720px) {
+  .nav .links a.cta-play:not(.cta-get), .nav .links a.cta-store { display: none; }
+  .nav .links a.cta-get { display: inline-block; }
+}
 /* The App Store button beside Google Play's badge (hero, final panel, /add, /get, the shops page). ⚠ A STAND-IN, drawn in CSS at the badge's
    size: Apple's official "Download on the App Store" badge (Apple's marketing tools, an SVG) replaces it once Chris says it may be downloaded
    into the site, as google-play-badge.svg was from Google. */
