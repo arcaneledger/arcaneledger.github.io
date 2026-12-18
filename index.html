@@ -360,9 +360,12 @@
     .ph-title { font-size: calc(15 * var(--u)); font-weight: 700; line-height: calc(20 * var(--u)); margin-bottom: calc(4 * var(--u)); }
     .ph-scope { color: #9078c0; font-size: calc(10 * var(--u)); line-height: calc(13 * var(--u)); margin: calc(4 * var(--u)) 0 calc(6 * var(--u)); }
     .ph-cta { color: #c8b8e8; font-size: calc(12 * var(--u)); }
-    .ph-foot { margin-top: calc(8 * var(--u)); padding-top: calc(7 * var(--u)); border-top: calc(1 * var(--u)) solid #3a1a6e; }
-    .ph-foot .ph-cta { color: #e8c97a; }
-    .ph-foot div + div { color: #9078c0; font-size: calc(10 * var(--u)); margin-top: calc(2 * var(--u)); }
+    /* The Home card as the app draws it since N1099 (2026-12-13): a Next button over the label (src/ui/ClosestDeckHeader.js, the first
+       of several decks, so no Back) and "Details ▾" under the reach line; the deck counts and the library size sit behind Details. */
+    .ph-next { display: flex; justify-content: flex-end; margin-bottom: calc(6 * var(--u)); }
+    .ph-next span { display: flex; align-items: center; gap: calc(2 * var(--u)); padding: calc(3 * var(--u)) calc(8 * var(--u)); border: calc(1 * var(--u)) solid #3a1a6e; border-radius: calc(10 * var(--u)); background: #2a1a4a; color: #c8b8e8; font-size: calc(11 * var(--u)); font-weight: 600; line-height: 1.3; }
+    .ph-next svg.i { width: calc(12 * var(--u)); height: calc(12 * var(--u)); }
+    .ph-details { margin-top: calc(4 * var(--u)); color: #e8c97a; font-size: calc(10 * var(--u)); line-height: calc(13 * var(--u)); }
     .ph-watch { display: flex; align-items: center; gap: calc(10 * var(--u)); padding: calc(12 * var(--u)); background: #1a0a3a; border-color: #8b4fd8; border-radius: calc(14 * var(--u)); }
     .ph-watch > svg.i { width: calc(16 * var(--u)); height: calc(16 * var(--u)); color: #e8c97a; }
     .ph-watch > div { flex: 1; min-width: 0; }
@@ -428,6 +431,8 @@
     .ph-ruehead b { display: block; color: #e8c97a; font-size: calc(20 * var(--u)); font-weight: 700; letter-spacing: calc(4 * var(--u)); }
     .ph-ruehead small { display: block; color: #9078c0; font-size: calc(10 * var(--u)); letter-spacing: calc(2 * var(--u)); }
     .ph-badge { padding: calc(4 * var(--u)) calc(8 * var(--u)); background: #1a0a3a; border: calc(1 * var(--u)) solid #3a1a6e; border-radius: calc(8 * var(--u)); color: #9078c0; font-size: calc(9 * var(--u)); letter-spacing: calc(1 * var(--u)); }
+    /* Rue's card count says it covers every binder (N871, both phones): "412 CARDS" over "ALL BINDERS". */
+    .ph-badge i { display: block; font-style: normal; font-size: calc(7 * var(--u)); letter-spacing: calc(0.5 * var(--u)); text-align: center; }
     /* The chat sits on the composer, newest message at the bottom, as the app scrolls it. It lists the newest message
        first and runs bottom up; a message that will not fit whole wraps into a second column, out of sight, so the
        oldest one leaves rather than being cut, and any space left over is at the top, above the oldest message. */
@@ -665,14 +670,12 @@
                     <div><b>86%</b><span>12/14</span><span>CLOSEST</span></div>
                   </div>
                   <div class="ph-info">
+                    <div class="ph-next"><span>Next<svg class="i"><use href="#i-right"/></svg></span></div>
                     <div class="ph-lbl"><svg class="i"><use href="#i-flame"/></svg>CLOSEST DECK</div>
                     <div class="ph-title">You're 2 key cards away from Boros Aggro</div>
                     <div class="ph-scope">counting only copies no other deck has claimed</div>
                     <div class="ph-cta">4 more within reach · tap to see them&nbsp;→</div>
-                    <div class="ph-foot">
-                      <div class="ph-cta">0 complete · 1 nearly there · 23 underway</div>
-                      <div>From a library of 299 decks that keeps growing</div>
-                    </div>
+                    <div class="ph-details">Details ▾</div>
                   </div>
                 </div>
                 <div class="ph-card ph-group">
@@ -917,7 +920,7 @@
               <div class="ph-ruehead">
                 <svg class="i ph-back"><use href="#i-left"/></svg>
                 <div><b>RUE</b><small>Personal Deck Advisor</small></div>
-                <span class="ph-badge">412 CARDS</span><span class="ph-badge">2/3 LEFT</span>
+                <span class="ph-badge">412 CARDS<i>ALL BINDERS</i></span><span class="ph-badge">2/3 LEFT</span>
               </div>
               <div class="ph-chat">
                 <div class="ph-row rue"><div class="ph-bub rue">
@@ -989,14 +992,12 @@
                     <div><b>86%</b><span>12/14</span><span>CLOSEST</span></div>
                   </div>
                   <div class="ph-info">
+                    <div class="ph-next"><span>Next<svg class="i"><use href="#i-right"/></svg></span></div>
                     <div class="ph-lbl"><svg class="i"><use href="#i-flame"/></svg>CLOSEST DECK</div>
                     <div class="ph-title">You're 2 key cards away from Boros Aggro</div>
                     <div class="ph-scope">counting only copies no other deck has claimed</div>
                     <div class="ph-cta">4 more within reach · tap to see them&nbsp;→</div>
-                    <div class="ph-foot">
-                      <div class="ph-cta">0 complete · 1 nearly there · 23 underway</div>
-                      <div>From a library of 299 decks that keeps growing</div>
-                    </div>
+                    <div class="ph-details">Details ▾</div>
                   </div>
                 </div>
                 <div class="ph-card ph-tip">
